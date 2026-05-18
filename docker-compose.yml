@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  neuralift-db:
+    image: postgres:15
+    container_name: neuralift_postgres
+    environment:
+      POSTGRES_USER: furkan
+      POSTGRES_PASSWORD: super_secret_password
+      POSTGRES_DB: neuralift_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - neuralift-network
+
+networks:
+  neuralift-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
